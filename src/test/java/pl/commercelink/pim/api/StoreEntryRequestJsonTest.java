@@ -13,12 +13,10 @@ class StoreEntryRequestJsonTest {
 
     @Test
     void requestRoundTripsThroughJson() throws Exception {
-        ContentOriginDto descriptionOrigin = new ContentOriginDto("allegro", "https://allegro.pl/oferta/1");
         StoreEntryRequest request = new StoreEntryRequest(
                 "Brand", "Name", List.of("5901234567890"), List.of("MPN-1"), "Monitors",
                 "short", "**long**", List.of("bullet"),
-                List.of(new StoreEntryRequest.Feature("Display", "Diagonal", "27", "in", descriptionOrigin)),
-                descriptionOrigin, List.of(new ContentOriginDto("allegro", null)),
+                List.of(new StoreEntryRequest.Feature("Display", "Diagonal", "27", "in")),
                 1000, 1500, "black", "label", "https://example.com", true);
 
         StoreEntryRequest read = json.readValue(json.writeValueAsString(request), StoreEntryRequest.class);
@@ -33,7 +31,6 @@ class StoreEntryRequestJsonTest {
         assertThat(read.eans()).isEmpty();
         assertThat(read.mpns()).isEmpty();
         assertThat(read.features()).isEmpty();
-        assertThat(read.imageOrigins()).isEmpty();
         assertThat(read.bulletPoints()).isEmpty();
     }
 
