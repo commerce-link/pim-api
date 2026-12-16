@@ -1,7 +1,10 @@
 package pl.commercelink.pim.api;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record StoreEntryContent(
         String pimId,
         String brand,
@@ -19,6 +22,7 @@ public record StoreEntryContent(
         features = features == null ? List.of() : features;
     }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public record Feature(String group, String name, String value) {
     }
 }

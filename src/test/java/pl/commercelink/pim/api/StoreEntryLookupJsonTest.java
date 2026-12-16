@@ -1,6 +1,5 @@
 package pl.commercelink.pim.api;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
@@ -10,8 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class StoreEntryLookupJsonTest {
 
-    private final ObjectMapper json = new ObjectMapper()
-            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    private final ObjectMapper json = new ObjectMapper();
 
     @Test
     void requestRoundTripsThroughJson() throws Exception {
@@ -50,8 +48,12 @@ class StoreEntryLookupJsonTest {
 
     @Test
     void unknownFieldsAreIgnored() throws Exception {
-        StoreEntryContent content = json.readValue("{\"pimId\":\"p1\",\"addedLater\":1}", StoreEntryContent.class);
+        String body = "{\"addedLater\":1,\"entries\":[{\"pimId\":\"p1\",\"addedLater\":1,"
+                + "\"features\":[{\"name\":\"n\",\"addedLater\":1}]}]}";
 
-        assertThat(content.pimId()).isEqualTo("p1");
+        StoreEntryLookupResponse read = json.readValue(body, StoreEntryLookupResponse.class);
+
+        assertThat(read.entries().get(0).pimId()).isEqualTo("p1");
+        assertThat(read.entries().get(0).features().get(0).name()).isEqualTo("n");
     }
 }
