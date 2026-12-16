@@ -36,7 +36,12 @@ public record StoreEntryResult(
 
     public static StoreEntryResult imageRejected(int index, String code) {
         return new StoreEntryResult(StoreEntryStatus.IMAGE_REJECTED, null, false, null, index,
-                List.of(new StoreEntryFieldError("imageOrigins[" + index + "]", code)));
+                List.of(new StoreEntryFieldError("images[" + index + "]", code)));
+    }
+
+    public static StoreEntryResult tooManyImages(String code) {
+        return new StoreEntryResult(StoreEntryStatus.IMAGE_REJECTED, null, false, null, null,
+                List.of(new StoreEntryFieldError("images", code)));
     }
 
     public static StoreEntryResult busy() {

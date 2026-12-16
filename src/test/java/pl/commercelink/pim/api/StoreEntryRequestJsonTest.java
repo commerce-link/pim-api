@@ -53,4 +53,20 @@ class StoreEntryRequestJsonTest {
         assertThat(StoreEntryResult.imageRejected(2, "too_big").imageIndex()).isEqualTo(2);
         assertThat(StoreEntryResult.invalid(null).errors()).isEmpty();
     }
+
+    @Test
+    void imageRejectedPointsAtTheImagesPart() {
+        StoreEntryResult result = StoreEntryResult.imageRejected(2, "too_big");
+
+        assertThat(result.errors()).containsExactly(new StoreEntryFieldError("images[2]", "too_big"));
+    }
+
+    @Test
+    void tooManyImagesHasNoIndex() {
+        StoreEntryResult result = StoreEntryResult.tooManyImages("too_many");
+
+        assertThat(result.status()).isEqualTo(StoreEntryStatus.IMAGE_REJECTED);
+        assertThat(result.imageIndex()).isNull();
+        assertThat(result.errors()).containsExactly(new StoreEntryFieldError("images", "too_many"));
+    }
 }
