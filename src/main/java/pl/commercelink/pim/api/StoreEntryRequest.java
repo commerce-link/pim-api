@@ -12,8 +12,6 @@ public record StoreEntryRequest(
         String longDescription,
         List<String> bulletPoints,
         List<Feature> features,
-        ContentOriginDto descriptionOrigin,
-        List<ContentOriginDto> imageOrigins,
         Integer netWeightInGrams,
         Integer grossWeightInGrams,
         String color,
@@ -28,9 +26,8 @@ public record StoreEntryRequest(
         mpns = mpns == null ? List.of() : mpns;
         bulletPoints = bulletPoints == null ? List.of() : bulletPoints;
         features = features == null ? List.of() : features;
-        imageOrigins = imageOrigins == null ? List.of() : imageOrigins;
     }
 
-    public record Feature(String group, String name, String value, String unit, ContentOriginDto origin) {
+    public record Feature(String group, String name, String value, String unit) {
     }
 }
